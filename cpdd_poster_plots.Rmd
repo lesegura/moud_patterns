@@ -60,7 +60,10 @@ plot_1 <- data_init |>
   coord_cartesian(ylim = c(0, 100)) 
   # labs(title = "Timing of first observed MOUD and MOUD distribution among pregnancies using \nMOUD (n= 121,433).")
 
-ggsave(plot = plot_1, here("plot_1v3.jpeg"), device = ragg::agg_jpeg,, 
+# ggsave(plot = plot_1, here("plot_1v3.jpeg"), device = ragg::agg_jpeg,, 
+#        width = 9, height = 6, units = "in", dpi = 1800)
+
+ggsave(plot = plot_1, here("plot_1v3.pdf"), device = grDevices::cairo_pdf, 
        width = 9, height = 6, units = "in", dpi = 1800)
 
 ```
@@ -100,6 +103,7 @@ plot_2 <- data_init_oud |>
 
 ggsave(plot = plot_2, here("plot_1v4.jpeg"), device = ragg::agg_jpeg,, 
        width = 9, height = 6, units = "in", dpi = 1800)
+
 
 ```
 
@@ -154,8 +158,11 @@ plot_year <- wrap_plots(plot2_1, plot2_2,
                         plot2_5, guide_area(), 
                         ncol = 2, guides = "collect")
 
-ggsave(plot = plot_year, here("plot_2.jpeg"), device = ragg::agg_jpeg,, 
-       width = 8, height = 9, units = "in", dpi = 1800)
+# ggsave(plot = plot_year, here("plot_2.jpeg"), device = ragg::agg_jpeg,, 
+#        width = 8, height = 9, units = "in", dpi = 1800)
+
+ggsave(plot = plot_year, here("plot_2.pdf"), device = grDevices::cairo_pdf, 
+       width = 9, height = 10, units = "in", dpi = 1800)
 ```
 
 
