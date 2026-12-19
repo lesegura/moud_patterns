@@ -53,15 +53,15 @@ plot_1 <- data_init |>
   guides(fill = guide_legend(nrow = 2)) +
   facet_wrap(~strata, 
              scales = "free_y", 
-             labeller = as_labeller(c("Timing of first observed MOUD" = "A. Timing of first observed MOUD", "Medication distribution by timing of first observed MOUD" = "B. Medication distribution by timing of first observed \nMOUD"))) +
+             labeller = as_labeller(c("Timing of first observed MOUD" = "A. Timing of first prescribed MOUD", "Medication distribution by timing of first observed MOUD" = "B. Medication distribution by timing of first prescribed \nMOUD"))) +
   scale_x_discrete(expand = expansion(mult = c(0.12, 0.12))) +
   scale_y_continuous(breaks = seq(0, 100, by = 10),
                      expand = expansion(mult = c(0, 0.03))) +
   coord_cartesian(ylim = c(0, 100)) 
   # labs(title = "Timing of first observed MOUD and MOUD distribution among pregnancies using \nMOUD (n= 121,433).")
 
-# ggsave(plot = plot_1, here("plot_1v3.jpeg"), device = ragg::agg_jpeg,, 
-#        width = 9, height = 6, units = "in", dpi = 1800)
+ggsave(plot = plot_1, here("plot_1v3.jpeg"), device = ragg::agg_jpeg,,
+       width = 9, height = 6, units = "in", dpi = 1800)
 
 ggsave(plot = plot_1, here("plot_1v3.pdf"), device = grDevices::cairo_pdf, 
        width = 9, height = 6, units = "in", dpi = 1800)
